@@ -292,7 +292,8 @@ def scene_drone(d, x, y, w, h):
 def scene_boat(d, x, y, w, h):
     scene_sky(d, x, y, w, h, (186, 230, 253), (125, 180, 220))
     d.rectangle([x, y + h - 8, x + w, y + h], fill=(30, 90, 160))
-    d.ellipse([x + 14, y + 2, x + 30, y + 18], fill=(253, 224, 71))
+    # sun moved right: the old spot (x+14) sat under the navy number badge
+    d.ellipse([x + 44, y + 2, x + 60, y + 18], fill=(253, 224, 71))
     cx = x + w // 2
     d.polygon([(cx - 46, y + h - 8), (cx + 46, y + h - 8), (cx + 34, y + h - 16),
                (cx - 34, y + h - 16)], fill=(120, 53, 15))
@@ -308,18 +309,21 @@ def scene_street(d, x, y, w, h):
     for i, px in enumerate(range(x + 130, x + 230, 12)):
         d.ellipse([px, y + h - 16, px + 6, y + h - 10], fill=(30, 41, 59))
         d.rectangle([px + 1, y + h - 10, px + 5, y + h - 6], fill=(30, 41, 59))
-    d.ellipse([x + 250, y + 2, x + 290, y + 14], fill=(226, 232, 240))
+    # pale moon moved left: the old spot (x+250) sat under the black callout chip
+    d.ellipse([x + 196, y + 2, x + 236, y + 14], fill=(226, 232, 240))
 
 def scene_tennis(d, x, y, w, h):
     d.rectangle([x, y, x + w, y + h], fill=(34, 139, 80))
     d.rectangle([x, y + h // 2 - 1, x + w, y + h // 2 + 1], fill=WHITE)
     d.line([(x + w // 2, y), (x + w // 2, y + h)], fill=WHITE, width=1)
-    d.ellipse([x + w - 40, y + 2, x + w - 18, y + 20], fill=(204, 255, 0))
-    d.arc([x + w - 40, y + 2, x + w - 18, y + 20], 60, 300, fill=WHITE, width=2)
+    d.ellipse([x + 96, y + 3, x + 118, y + 21], fill=(204, 255, 0))
+    d.arc([x + 96, y + 3, x + 118, y + 21], 60, 300, fill=WHITE, width=2)
     # trophy shifted right so the card-number badge never covers it
     d.polygon([(x + 52, y + 4), (x + 72, y + 4), (x + 68, y + 18), (x + 56, y + 18)],
               fill=(212, 175, 55))
     d.rectangle([x + 58, y + 18, x + 66, y + h - 2], fill=(212, 175, 55))
+    # tennis ball moved left of the callout chip: the old spot (top-right)
+    # sat exactly under the black "ITALY 2-1 SPAIN" chip and was invisible
 
 def scene_ballot(d, x, y, w, h, stripe=((0, 91, 92), (255, 255, 255), (0, 91, 92))):
     scene_sky(d, x, y, w, h, (224, 242, 254), (191, 219, 254))

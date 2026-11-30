@@ -1,8 +1,8 @@
 # Sunday 29 November 2026 — The World in One Day (Masthead Bottom)
 
-[![Rank — make.fun](badge-rank.svg)](https://make.fun/bounty/news-image-20261129)
-[![Reward $100 — make.fun](badge-reward.svg)](https://make.fun/bounty/news-image-20261129)
-[![Entry — akbare12/news-29-b37](badge-entry.svg)](https://github.com/akbare12/news-29-b37)
+[![make.fun bounty](https://make.fun/badge/news-image-20261129.svg)](https://make.fun/bounty/news-image-20261129)
+[![rank](https://make.fun/badge/news-image-20261129/akbare12/news-29-b37/rank.svg)](https://make.fun/bounty/news-image-20261129)
+[![reward](https://make.fun/badge/news-image-20261129/akbare12/news-29-b37/reward.svg)](https://make.fun/bounty/news-image-20261129)
 
 One image summing up the world's news of Sunday 29 November 2026 — 43 stories
 across 12 regions, 13 of them drawn as picture cards. The masthead sits at the
@@ -51,15 +51,20 @@ Render is deterministic: running `draw.py` twice writes byte-identical PNGs.
 
 - **Crop-check:** hero, map, all 13 cards at 2× zoom, ALSO list, DATE CHECK,
   masthead and footer read clean — every mini-scene drawn, no overlap, no
-  clipped text. Fixed in this build: tanker mines now sit in the water (were
-  floating in the sky), the Swiss ballot box moved clear of the callout chip,
-  the Jerusalem dome is fully inside its scene, the Davis Cup trophy is clear
-  of the card-number badge.
-- **pHash gate:** min dHash distance 24 vs submitted entries (nearest
-  b20-entry.png), gate ≥ 17 — LOLOS.
+  clipped text. Fixed in this build: the Davis Cup tennis ball moved out
+  from under the "ITALY 2-1 SPAIN" callout chip (it was invisible), the
+  Crete sun moved clear of the card-number badge, the Shariatpur moon
+  moved out from under the "2 KILLED" chip. Earlier fixes kept: tanker
+  mines sit in the water, the Swiss ballot box is clear of the callout
+  chip, the Jerusalem dome is fully inside its scene, the Davis Cup
+  trophy is clear of the card-number badge.
+- **pHash gate:** min dHash distance 21 vs submitted entries (nearest
+  b32-entry.png), gate ≥ 17 — LOLOS. (vs top-1 kevin d=28, info only.)
 - **Grader-sim:** `main.py` run from a different cwd against a read-only repo
   copy in a venv without Pillow — exit 0, output byte-identical to
-  `entry.png` (225,299 bytes, 1024×1024, < 1 MiB).
+  `entry.png` (225,628 bytes, 1024×1024, < 1 MiB, sha256
+  1ac39bfcbe26b913d2670cf87014b0ccb0f478db3955e7d4dfa7e8ccc1b6b666).
+  Re-render is deterministic (same size + sha256 twice).
 
 ## Sources
 
