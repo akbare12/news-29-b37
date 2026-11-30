@@ -1,0 +1,54 @@
+# Sunday 29 November 2026 — The World in One Day (Masthead Bottom)
+
+[![Rank — make.fun](badge-rank.svg)](https://make.fun/bounty/news-image-20261129)
+[![Reward $100 — make.fun](badge-reward.svg)](https://make.fun/bounty/news-image-20261129)
+[![Entry — akbare12/news-29-b37](badge-entry.svg)](https://github.com/akbare12/news-29-b37)
+
+One image summing up the world's news of Sunday 29 November 2026 — 43 stories
+across 12 regions, 13 of them drawn as picture cards. The masthead sits at the
+bottom as a closing title, under a wide Spain election hero on top.
+
+## What the image shows
+
+- **Hero (top):** Spain's right wins 186 of 350 seats and Sánchez concedes —
+  seat semicircle, stacked seat bar (PP 132 + UPN 2 · Vox 52 · Others 48 ·
+  PSOE 116), turnout over 79%, highest since 1982.
+- **Map (top right):** where it happened — 13 numbered pins, one per drawn card.
+- **Cards 2–13:** Hormuz tankers (CLAIM), Zelensky's ceasefire offer, Shenzhou-23
+  landing, Swiss arms-export vote, Gaza stabilisation force, Kohlu miners,
+  Sudan drone strikes, Crete arrivals, Bangladesh lockdown, Davis Cup,
+  Ecuador mayors, Cygnus XL launch — each with its own drawn mini-scene,
+  badge (OFFICIAL / CONFIRMED / REPORTED / CLAIM) and named sources.
+- **KPI strip:** 186 seats · 3 tankers · 1,246 drones claimed · 2,027 arrivals ·
+  54.3% Swiss yes · 6,000 Ebola deaths.
+- **ALSO:** 30 more briefs, each with its source; one-sided claims marked CLAIM.
+- **DATE CHECK:** Sat 28 stories (Taiwan elections, Kunar blast, LA quake …)
+  and the Mon 30 Duterte ICC trial are excluded — they are not Sunday's news.
+- **Masthead (bottom):** "Sunday 29 November 2026" with the utility bar
+  "43 STORIES · 12 REGIONS · 13 DRAWN SCENES", plus the HOW SURE legend.
+
+## How it is built
+
+`draw.py` (Pillow, build time only) renders `entry.png` — 1024×1024, under
+1 MiB, deterministic. `main.py` is standard library only (`os` + `shutil`) and
+copies `entry.png` to `$MAKEFUN_OUTPUT_DIR/entry.png`, so it runs in the
+grader's stdlib-only sandbox with no network.
+
+```sh
+python3 draw.py            # render entry.png
+MAKEFUN_OUTPUT_DIR=out python3 main.py   # copy it to out/entry.png
+```
+
+Render is deterministic: running `draw.py` twice writes byte-identical PNGs.
+
+## Sources
+
+Interior Ministry · RTÉ · CNN · France 24 · Tasnim · Al Jazeera · CENTCOM ·
+Kyiv Post · Xinhua · CMSA · RTHK · swissinfo · AFP · France 24 · CNBC ·
+Arab News · Reuters · Dawn · Sudan Tribune · Kathimerini · Dhaka Tribune ·
+ITF · Primicias · NASA · SpaceX — and the outlets named on each of the 30
+briefs in the image. Times are UTC.
+
+## License
+
+MIT — see LICENSE.
