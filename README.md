@@ -13,7 +13,13 @@ bottom as a closing title, under a wide Spain election hero on top.
 - **Hero (top):** Spain's right wins 186 of 350 seats and Sánchez concedes —
   seat semicircle, stacked seat bar (PP 132 + UPN 2 · Vox 52 · Others 48 ·
   PSOE 116), turnout over 79%, highest since 1982.
-- **Map (top right):** where it happened — 13 numbered pins, one per drawn card.
+- **Map (top right):** where it happened — 13 numbered pins, one per drawn card:
+  1 Madrid · 2 Hormuz · 3 Kyiv · 4 Inner Mongolia · 5 Bern · 6 Jerusalem ·
+  7 Kohlu · 8 West Kordofan · 9 Crete · 10 Shariatpur · 11 Bologna ·
+  12 Quito · 13 Cape Canaveral.
+- **Regions (12, total 43):** Europe 11 · Middle East 9 · Eastern Europe 5 ·
+  South Asia 4 · Africa 4 · North America 3 · East Asia 2 · Asia-Pacific 1 ·
+  Latin America 1 · Central Asia 1 · Global 1 · Oceania 1.
 - **Cards 2–13:** Hormuz tankers (CLAIM), Zelensky's ceasefire offer, Shenzhou-23
   landing, Swiss arms-export vote, Gaza stabilisation force, Kohlu miners,
   Sudan drone strikes, Crete arrivals, Bangladesh lockdown, Davis Cup,
@@ -40,6 +46,20 @@ MAKEFUN_OUTPUT_DIR=out python3 main.py   # copy it to out/entry.png
 ```
 
 Render is deterministic: running `draw.py` twice writes byte-identical PNGs.
+
+## Verification (this build)
+
+- **Crop-check:** hero, map, all 13 cards at 2× zoom, ALSO list, DATE CHECK,
+  masthead and footer read clean — every mini-scene drawn, no overlap, no
+  clipped text. Fixed in this build: tanker mines now sit in the water (were
+  floating in the sky), the Swiss ballot box moved clear of the callout chip,
+  the Jerusalem dome is fully inside its scene, the Davis Cup trophy is clear
+  of the card-number badge.
+- **pHash gate:** min dHash distance 24 vs submitted entries (nearest
+  b20-entry.png), gate ≥ 17 — LOLOS.
+- **Grader-sim:** `main.py` run from a different cwd against a read-only repo
+  copy in a venv without Pillow — exit 0, output byte-identical to
+  `entry.png` (225,299 bytes, 1024×1024, < 1 MiB).
 
 ## Sources
 

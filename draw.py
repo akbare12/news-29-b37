@@ -203,15 +203,19 @@ def scene_sky(d, x, y, w, h, top, bot):
         d.line([(x, y + i), (x + w, y + i)], fill=(r, g, b))
 
 def scene_tanker(d, x, y, w, h):
+    # three tankers on a darker sea; mines sit IN the water, not in the sky
     scene_sky(d, x, y, w, h, (214, 231, 244), (158, 190, 220))
-    d.rectangle([x, y + h - 7, x + w, y + h], fill=(38, 84, 134))
+    d.rectangle([x, y + h - 8, x + w, y + h], fill=(38, 84, 134))
     for hx, hw in ((x + 12, 62), (x + 108, 62), (x + 204, 62)):
-        d.rectangle([hx, y + h - 16, hx + hw, y + h - 7], fill=(30, 41, 59))
-        d.rectangle([hx + 34, y + h - 22, hx + 48, y + h - 16], fill=(226, 232, 240))
-        d.line([(hx + 8, y + h - 16), (hx + 66, y + h - 16)], fill=(148, 163, 184), width=2)
-    d.ellipse([x + 84, y + 3, x + 90, y + 9], fill=(30, 41, 59))
-    d.ellipse([x + 150, y + 6, x + 155, y + 11], fill=(30, 41, 59))
-    d.ellipse([x + 236, y + 2, x + 241, y + 7], fill=(30, 41, 59))
+        d.rectangle([hx, y + h - 15, hx + hw, y + h - 8], fill=(30, 41, 59))
+        d.rectangle([hx + hw - 16, y + h - 21, hx + hw - 2, y + h - 15], fill=(226, 232, 240))
+        d.rectangle([hx + 6, y + h - 19, hx + 14, y + h - 15], fill=(148, 163, 184))
+        d.line([(hx + 2, y + h - 8), (hx + hw + 8, y + h - 8)], fill=(147, 197, 253), width=1)
+    # mines: dark spiked dots half-submerged at the waterline
+    for mx, my in ((x + 84, y + h - 10), (x + 176, y + h - 9), (x + 268, y + h - 10)):
+        d.ellipse([mx - 3, my - 3, mx + 3, my + 3], fill=(15, 23, 42))
+        d.line([(mx - 5, my), (mx + 5, my)], fill=(15, 23, 42), width=1)
+        d.line([(mx, my - 5), (mx, my + 5)], fill=(15, 23, 42), width=1)
 
 def scene_dove(d, x, y, w, h):
     scene_sky(d, x, y, w, h, (191, 219, 254), (254, 249, 195))
@@ -248,16 +252,22 @@ def scene_swiss(d, x, y, w, h):
     cx, cy = x + w // 2, y + h // 2
     d.rectangle([cx - 7, y + 3, cx + 7, y + h - 3], fill=WHITE)
     d.rectangle([cx - 20, cy - 7, cx + 20, cy + 7], fill=WHITE)
-    d.rectangle([x + w - 52, y + h - 12, x + w - 8, y + h - 3], fill=(30, 41, 59))
-    d.rectangle([x + w - 46, y + h - 16, x + w - 14, y + h - 12], fill=(148, 163, 184))
+    # small ballot box with a green tick (referendum), bottom-left — the
+    # top-right callout chip paints over anything at bottom-right
+    bx0, by0 = x + 28, y + h - 12
+    d.rectangle([bx0, by0, bx0 + 34, by0 + 10], fill=(255, 255, 255), outline=(30, 41, 59))
+    d.rectangle([bx0 + 4, by0 - 3, bx0 + 30, by0], fill=(30, 41, 59))
+    d.line([(bx0 + 12, by0 + 5), (bx0 + 16, by0 + 8)], fill=(22, 163, 74), width=2)
+    d.line([(bx0 + 16, by0 + 8), (bx0 + 24, by0 + 1)], fill=(22, 163, 74), width=2)
 
 def scene_dome(d, x, y, w, h):
     scene_sky(d, x, y, w, h, (253, 230, 138), (232, 196, 138))
     d.rectangle([x, y + h - 6, x + w, y + h], fill=(180, 140, 90))
     cx = x + w // 2
     d.rectangle([cx - 40, y + 10, cx + 40, y + h - 6], fill=(240, 220, 180))
-    d.pieslice([cx - 22, y - 2, cx + 22, y + 20], 180, 360, fill=(212, 175, 55))
-    d.line([(cx, y - 2), (cx, y - 6)], fill=(212, 175, 55), width=2)
+    # dome fully inside the scene (top at y+2, never clipped) with a gold outline
+    d.pieslice([cx - 26, y + 2, cx + 26, y + 24], 180, 360, fill=(212, 175, 55))
+    d.arc([cx - 26, y + 2, cx + 26, y + 24], 180, 360, fill=(180, 140, 40), width=1)
     d.rectangle([cx - 52, y + 12, cx - 42, y + h - 6], fill=(220, 200, 160))
     d.rectangle([cx + 42, y + 12, cx + 52, y + h - 6], fill=(220, 200, 160))
 
@@ -306,9 +316,10 @@ def scene_tennis(d, x, y, w, h):
     d.line([(x + w // 2, y), (x + w // 2, y + h)], fill=WHITE, width=1)
     d.ellipse([x + w - 40, y + 2, x + w - 18, y + 20], fill=(204, 255, 0))
     d.arc([x + w - 40, y + 2, x + w - 18, y + 20], 60, 300, fill=WHITE, width=2)
-    d.polygon([(x + 24, y + 4), (x + 44, y + 4), (x + 40, y + 18), (x + 28, y + 18)],
+    # trophy shifted right so the card-number badge never covers it
+    d.polygon([(x + 52, y + 4), (x + 72, y + 4), (x + 68, y + 18), (x + 56, y + 18)],
               fill=(212, 175, 55))
-    d.rectangle([x + 30, y + 18, x + 38, y + h - 2], fill=(212, 175, 55))
+    d.rectangle([x + 58, y + 18, x + 66, y + h - 2], fill=(212, 175, 55))
 
 def scene_ballot(d, x, y, w, h, stripe=((0, 91, 92), (255, 255, 255), (0, 91, 92))):
     scene_sky(d, x, y, w, h, (224, 242, 254), (191, 219, 254))
